@@ -1,6 +1,7 @@
 # XOAL
 
 Xistory On Another Level
+
 Free OpenSource Note Program for BUGIL ACADEMY students.
 Commits are ALWAYS Welcomed
 Currently made with AI
