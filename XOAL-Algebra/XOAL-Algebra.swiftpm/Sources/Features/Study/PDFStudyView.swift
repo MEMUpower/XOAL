@@ -178,7 +178,7 @@ struct PDFStudyView: UIViewRepresentable {
             let canvas = PKCanvasView()
             canvas.backgroundColor = .clear
             canvas.isOpaque = false
-            canvas.drawingPolicy = .pencilOnly
+            configureNonFingerDrawing(on: canvas)
             canvas.isScrollEnabled = false
             canvas.delegate = self
 
@@ -193,6 +193,22 @@ struct PDFStudyView: UIViewRepresentable {
             pageIndexByCanvas[ObjectIdentifier(canvas)] = pageIndex
             applyTool(to: canvas)
             return canvas
+        }
+
+        /// PencilKit에는 "손가락을 제외한 모든 입력" 정책이 따로 없다.
+        /// 따라서 모든 입력을 활성화한 뒤 그리기 제스처에서 직접 화면 접촉
+        /// (`.direct`, 즉 손가락과 수동식 정전식 펜)만 제외한다.
+        /// Apple Pencil/인식 가능한 스타일러스(`.pencil`)와 포인터 계열 입력은
+        /// 필기에 사용할 수 있고, 손가락 제스처는 바깥 PDFView가 스크롤과
+        /// 확대/축소에 계속 사용한다.
+        private func configureNonFingerDrawing(on canvas: PKCanvasView) {
+            canvas.drawingPolicy = .anyInput
+            canvas.drawingGestureRecognizer.allowedTouchTypes = [
+                NSNumber(value: UITouch.TouchType.pencil.rawValue),
+                NSNumber(value: UITouch.TouchType.indirect.rawValue),
+                NSNumber(value: UITouch.TouchType.indirectPointer.rawValue)
+            ]
+            canvas.drawingGestureRecognizer.requiresExclusiveTouchType = true
         }
 
         func pdfView(_ pdfView: PDFView, willEndDisplayingOverlayView overlayView: UIView, for page: PDFPage) {

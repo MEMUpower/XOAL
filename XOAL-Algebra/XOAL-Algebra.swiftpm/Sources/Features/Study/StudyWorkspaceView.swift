@@ -379,6 +379,11 @@ private struct CatalogInfoView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                Section("필기 입력") {
+                    Label("Apple Pencil·인식 가능한 스타일러스·포인터", systemImage: "pencil.tip")
+                    Label("손가락은 스크롤과 확대/축소 전용", systemImage: "hand.draw")
+                        .foregroundStyle(.secondary)
+                }
             }
             .navigationTitle("정답 카탈로그")
             .navigationBarTitleDisplayMode(.inline)
