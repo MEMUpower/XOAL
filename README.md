@@ -1,6 +1,6 @@
 # XOAL
 
-##Xistory On Another Level
+### Xistory On Another Level
 
 Free OpenSource Note Program for BUGIL ACADEMY students.
 
