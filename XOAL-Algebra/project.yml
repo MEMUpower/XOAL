@@ -1,0 +1,30 @@
+name: XOAL-Algebra
+options:
+  bundleIdPrefix: com.memu
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    MARKETING_VERSION: "0.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  XOAL-Algebra:
+    type: application
+    platform: iOS
+    sources:
+      - path: XOAL-Algebra.swiftpm/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.memu.XOALAlgebra
+        PRODUCT_NAME: XOAL-Algebra
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: true
+        SUPPORTS_MACCATALYST: false
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+        INFOPLIST_KEY_CFBundleDisplayName: XOAL-Algebra
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: true
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UIUserInterfaceStyle: Light
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
