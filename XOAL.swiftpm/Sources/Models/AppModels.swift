@@ -1,5 +1,5 @@
 import Foundation
-import SwiftData
+@preconcurrency import SwiftData
 
 enum WorkbookExtractionState: String, Codable, CaseIterable, Sendable {
     case pending
