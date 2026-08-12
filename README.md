@@ -3,7 +3,9 @@
 Xistory On Another Level
 
 Free OpenSource Note Program for BUGIL ACADEMY students.
-Commits are ALWAYS Welcomed
+
+ALL PRs are welcome
+
 Currently made with AI
 
 현재 버전은 `v0.0.0` 초기 프리뷰입니다.
