@@ -127,17 +127,20 @@ actor AnswerExtractionService: AnswerExtracting {
            pageBounds.height > 0,
            let selection = page.selection(for: pageBounds) {
             let selections = selection.selectionsByLine()
-            let positionedLines = selections.compactMap { lineSelection -> RecognizedAnswerLine? in
+            var positionedLines: [RecognizedAnswerLine] = []
+            for lineSelection in selections {
                 let text = lineSelection.string?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                guard !text.isEmpty else { return nil }
+                guard !text.isEmpty else { continue }
                 let bounds = lineSelection.bounds(for: page)
 
-                return RecognizedAnswerLine(
-                    text: text,
-                    confidence: 1,
-                    bounds: normalized(bounds, in: pageBounds),
-                    pageIndex: pageIndex,
-                    isAmbiguous: false
+                positionedLines.append(
+                    RecognizedAnswerLine(
+                        text: text,
+                        confidence: 1,
+                        bounds: normalized(bounds, in: pageBounds),
+                        pageIndex: pageIndex,
+                        isAmbiguous: false
+                    )
                 )
             }
 
