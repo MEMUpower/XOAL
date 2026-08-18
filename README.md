@@ -2,7 +2,7 @@
 
 ### Xistory On Another Level
 
-Free OpenSource Note Program for BUGIL ACADEMY students.
+Free OpenSource Note Program for BUGIL ACADEMY students(ONLY IN IOS DEVICES).
 
 ALL PRs are welcome
 
